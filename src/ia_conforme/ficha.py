@@ -66,7 +66,7 @@ _BOOLS = [
 
 
 def _checar_enum(campo: str, valor: str, validos: set[str]) -> None:
-    if valor not in validos:
+    if not isinstance(valor, str) or valor not in validos:  # lista/tabela no TOML não é hashable
         raise FichaInvalida(f"{campo}={valor!r} inválido; use um de: {', '.join(sorted(validos))}")
 
 
@@ -86,6 +86,8 @@ def de_dict(bruto: dict, arquivo: str = "") -> Ficha:
     for obrigatorio in ("nome", "finalidade"):
         if not str(bruto.get(obrigatorio, "")).strip():
             raise FichaInvalida(f"{arquivo or 'ficha'}: campo obrigatório ausente: {obrigatorio}")
+        if not isinstance(bruto[obrigatorio], str):
+            raise FichaInvalida(f"{arquivo or 'ficha'}: {obrigatorio} deve ser um texto")
     desconhecidos = set(bruto) - set(Ficha.__dataclass_fields__) - {"arquivo"}
     if desconhecidos:
         raise FichaInvalida(f"{arquivo or 'ficha'}: campos desconhecidos: {', '.join(sorted(desconhecidos))}")

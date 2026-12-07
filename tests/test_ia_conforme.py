@@ -11,6 +11,15 @@ from ia_conforme.risco import classificar
 EXEMPLOS = Path(__file__).resolve().parent.parent / "exemplos"
 
 
+@pytest.mark.parametrize("extra", [
+    {"dominio": ["credito"]}, {"decisao": {"a": 1}}, {"publico": 3},
+    {"supervisao_humana": [1]}, {"nome": ["a"]}, {"finalidade": {"a": 1}},
+])
+def test_campo_de_tipo_errado_vira_ficha_invalida_e_nao_traceback(extra):
+    with pytest.raises(FichaInvalida):
+        de_dict({"nome": "x", "finalidade": "y", **extra})
+
+
 def ficha(**kw):
     base = {"nome": "x", "finalidade": "y"}
     base.update(kw)
