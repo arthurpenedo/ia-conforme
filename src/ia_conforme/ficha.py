@@ -72,13 +72,13 @@ def _checar_enum(campo: str, valor: str, validos: set[str]) -> None:
 
 def carregar(caminho: str | Path) -> Ficha:
     caminho = Path(caminho)
-    with caminho.open("rb") as f:
-        try:
-            bruto = tomllib.load(f)
-        except tomllib.TOMLDecodeError as e:
-            raise FichaInvalida(f"{caminho.name}: TOML inválido ({e})") from e
-        except UnicodeDecodeError as e:
-            raise FichaInvalida(f"{caminho.name}: arquivo não está em UTF-8 ({e.reason})") from e
+    try:
+        # utf-8-sig: o Bloco de Notas grava BOM, que o tomllib recusa na primeira linha
+        bruto = tomllib.loads(caminho.read_bytes().decode("utf-8-sig"))
+    except tomllib.TOMLDecodeError as e:
+        raise FichaInvalida(f"{caminho.name}: TOML inválido ({e})") from e
+    except UnicodeDecodeError as e:
+        raise FichaInvalida(f"{caminho.name}: arquivo não está em UTF-8 ({e.reason})") from e
     return de_dict(bruto, arquivo=caminho.name)
 
 

@@ -4,7 +4,7 @@ import pytest
 
 from ia_conforme.checklist import montar, pendencias
 from ia_conforme.cli import main
-from ia_conforme.ficha import FichaInvalida, carregar_pasta, de_dict
+from ia_conforme.ficha import FichaInvalida, carregar, carregar_pasta, de_dict
 from ia_conforme.relatorio import avaliar, avaliar_todas, relatorio_md
 from ia_conforme.risco import classificar
 
@@ -18,6 +18,12 @@ EXEMPLOS = Path(__file__).resolve().parent.parent / "exemplos"
 def test_campo_de_tipo_errado_vira_ficha_invalida_e_nao_traceback(extra):
     with pytest.raises(FichaInvalida):
         de_dict({"nome": "x", "finalidade": "y", **extra})
+
+
+def test_ficha_toml_com_bom_carrega(tmp_path):
+    arq = tmp_path / "a.toml"
+    arq.write_bytes(b'\xef\xbb\xbfnome = "x"\nfinalidade = "y"\n')
+    assert carregar(arq).nome == "x"
 
 
 def ficha(**kw):
