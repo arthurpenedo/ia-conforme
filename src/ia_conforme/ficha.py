@@ -83,6 +83,8 @@ def carregar(caminho: str | Path) -> Ficha:
 
 
 def de_dict(bruto: dict, arquivo: str = "") -> Ficha:
+    if not isinstance(bruto, dict):
+        raise FichaInvalida(f"{arquivo or 'ficha'}: esperava uma tabela de campos, veio {type(bruto).__name__}")
     for obrigatorio in ("nome", "finalidade"):
         if not str(bruto.get(obrigatorio, "")).strip():
             raise FichaInvalida(f"{arquivo or 'ficha'}: campo obrigatório ausente: {obrigatorio}")
