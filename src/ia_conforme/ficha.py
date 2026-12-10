@@ -115,5 +115,8 @@ def de_dict(bruto: dict, arquivo: str = "") -> Ficha:
 
 
 def carregar_pasta(pasta: str | Path) -> list[Ficha]:
-    arquivos = sorted(_caminho(pasta, "pasta").glob("*.toml"))
+    pasta = _caminho(pasta, "pasta")
+    if pasta.is_file():  # antes devolvia [] calada, como se a pasta não tivesse fichas
+        raise NotADirectoryError(f"{pasta} é um arquivo, não uma pasta")
+    arquivos = sorted(pasta.glob("*.toml"))
     return [carregar(a) for a in arquivos]

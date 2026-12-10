@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         from .demo import gerar_html
         try:
             html = gerar_html(args.pasta)
-        except (FichaInvalida, FileNotFoundError) as e:
+        except (FichaInvalida, FileNotFoundError, NotADirectoryError) as e:
             print(f"erro: {e}", file=sys.stderr)
             return 2
         saida = Path(args.saida)
