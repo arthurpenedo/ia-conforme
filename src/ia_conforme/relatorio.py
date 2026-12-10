@@ -23,11 +23,17 @@ class Avaliacao:
 
 
 def avaliar(f: Ficha) -> Avaliacao:
+    if not isinstance(f, Ficha):
+        msg = f"f precisa ser uma Ficha, não {type(f).__name__}"
+        raise TypeError(msg)
     r = classificar(f)
     return Avaliacao(f, r, montar(f, r.nivel))
 
 
 def avaliar_todas(fichas: list[Ficha]) -> list[Avaliacao]:
+    if not isinstance(fichas, (list, tuple)):  # uma str soltaria um AttributeError por letra
+        msg = f"fichas precisa ser uma lista de Ficha, não {type(fichas).__name__}"
+        raise TypeError(msg)
     return sorted(
         (avaliar(f) for f in fichas),
         key=lambda a: (-NIVEIS.index(a.risco.nivel), -len(a.pendencias), a.ficha.nome),
