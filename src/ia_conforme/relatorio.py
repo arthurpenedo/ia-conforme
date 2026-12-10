@@ -63,6 +63,9 @@ def ficha_md(a: Avaliacao) -> str:
 
 
 def relatorio_md(avaliacoes: list[Avaliacao]) -> str:
+    if not isinstance(avaliacoes, (list, tuple)):
+        msg = f"avaliacoes precisa ser uma lista de Avaliacao, não {type(avaliacoes).__name__}"
+        raise TypeError(msg)
     contagem = {n: sum(1 for a in avaliacoes if a.risco.nivel == n) for n in reversed(NIVEIS)}
     total_itens = sum(len(a.itens) for a in avaliacoes)
     total_pend = sum(len(a.pendencias) for a in avaliacoes)
