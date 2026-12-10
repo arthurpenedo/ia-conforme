@@ -191,7 +191,7 @@ def test_condicao_desconhecida_levanta_erro(monkeypatch):
 
     monkeypatch.setattr(checklist, "CONTROLES", [("x", "descricao", {"alto"}, "inexistente")])
     with pytest.raises(ValueError, match="condição desconhecida"):
-        checklist.montar(object(), "alto")
+        checklist.montar(de_dict({"nome": "x", "finalidade": "y"}), "alto")
 
 
 def test_ficha_fora_de_utf8_vira_ficha_invalida(tmp_path):
