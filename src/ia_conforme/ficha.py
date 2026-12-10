@@ -70,8 +70,15 @@ def _checar_enum(campo: str, valor: str, validos: set[str]) -> None:
         raise FichaInvalida(f"{campo}={valor!r} inválido; use um de: {', '.join(sorted(validos))}")
 
 
+def _caminho(valor, arg: str) -> Path:
+    if not isinstance(valor, (str, Path)):
+        msg = f"{arg} precisa ser str ou Path, não {type(valor).__name__}"
+        raise TypeError(msg)
+    return Path(valor)
+
+
 def carregar(caminho: str | Path) -> Ficha:
-    caminho = Path(caminho)
+    caminho = _caminho(caminho, "caminho")
     try:
         # utf-8-sig: o Bloco de Notas grava BOM, que o tomllib recusa na primeira linha
         bruto = tomllib.loads(caminho.read_bytes().decode("utf-8-sig"))
@@ -108,5 +115,5 @@ def de_dict(bruto: dict, arquivo: str = "") -> Ficha:
 
 
 def carregar_pasta(pasta: str | Path) -> list[Ficha]:
-    arquivos = sorted(Path(pasta).glob("*.toml"))
+    arquivos = sorted(_caminho(pasta, "pasta").glob("*.toml"))
     return [carregar(a) for a in arquivos]
