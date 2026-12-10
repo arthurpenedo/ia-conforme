@@ -31,6 +31,9 @@ class Resultado:
 
 
 def classificar(f: Ficha) -> Resultado:
+    if not isinstance(f, Ficha):
+        msg = f"f precisa ser uma Ficha, não {type(f).__name__}"
+        raise TypeError(msg)
     # 1. Práticas vedadas
     vedados = []
     if f.manipulacao:

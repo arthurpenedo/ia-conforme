@@ -51,6 +51,9 @@ def _atendido(f: Ficha, campo: str) -> bool:
 
 
 def montar(f: Ficha, nivel: str) -> list[Item]:
+    if not isinstance(f, Ficha):
+        msg = f"f precisa ser uma Ficha, não {type(f).__name__}"
+        raise TypeError(msg)
     if nivel == "vedado":
         return []
     itens = []
