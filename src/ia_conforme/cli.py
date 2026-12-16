@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import __version__
 from .ficha import FichaInvalida, carregar, carregar_pasta
 from .relatorio import avaliar_todas, relatorio_md
 from .risco import NIVEIS
@@ -42,6 +43,7 @@ def _gravar(destino: Path, texto: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="ia-conforme", description=__doc__)
+    p.add_argument("--version", action="version", version=f"ia-conforme {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("avaliar", help="avalia uma ficha ou uma pasta de fichas .toml")
     a.add_argument("caminho")
