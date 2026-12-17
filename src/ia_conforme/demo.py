@@ -39,6 +39,8 @@ def _sistema(a: Avaliacao) -> str:
 
 def gerar_html(pasta: str | Path) -> str:
     """Avalia todas as fichas .toml de `pasta` e monta a página."""
+    if not Path(pasta).exists():
+        raise FileNotFoundError(f"a pasta não existe: {pasta}")
     fichas = carregar_pasta(Path(pasta))
     if not fichas:
         raise FileNotFoundError(f"nenhuma ficha .toml encontrada em {pasta}")

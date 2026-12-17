@@ -21,3 +21,10 @@ def test_cli_demo_grava_arquivo(tmp_path):
 
 def test_cli_demo_pasta_inexistente(tmp_path):
     assert main(["demo", str(tmp_path / "nada"), "--saida", str(tmp_path / "x.html")]) == 2
+
+
+def test_gerar_html_pasta_inexistente_diz_que_nao_existe(tmp_path):
+    import pytest
+
+    with pytest.raises(FileNotFoundError, match="não existe"):
+        gerar_html(tmp_path / "nada")
