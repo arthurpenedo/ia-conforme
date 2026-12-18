@@ -28,3 +28,14 @@ def test_gerar_html_pasta_inexistente_diz_que_nao_existe(tmp_path):
 
     with pytest.raises(FileNotFoundError, match="não existe"):
         gerar_html(tmp_path / "nada")
+
+
+def test_pasta_sem_fichas_toml_diz_que_nao_achou(tmp_path, capsys):
+    import pytest
+
+    (tmp_path / "leiame.txt").write_text("não é ficha", encoding="utf-8")
+    with pytest.raises(FileNotFoundError, match="nenhuma ficha"):
+        gerar_html(tmp_path)
+    assert main(["demo", str(tmp_path), "--saida", str(tmp_path / "x.html")]) == 2
+    assert not (tmp_path / "x.html").exists()
+    assert "nenhuma ficha" in capsys.readouterr().err
